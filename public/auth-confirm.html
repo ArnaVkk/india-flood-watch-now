@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Confirmation - FloodWatch India</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success {
+            color: #059669;
+        }
+        .error {
+            color: #dc2626;
+        }
+        .button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        .button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌊</div>
+        <h1>FloodWatch India</h1>
+        <div id="status">
+            <div class="spinner"></div>
+            <p>Confirming your email...</p>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(type, message, showButton = false) {
+            const statusDiv = document.getElementById('status');
+            const iconMap = {
+                success: '✅',
+                error: '❌',
+                loading: '🔄'
+            };
+            
+            statusDiv.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 1rem;">${iconMap[type]}</div>
+                <p class="${type}">${message}</p>
+                ${showButton ? '<a href="http://localhost:8080/auth" class="button">Back to Login</a>' : ''}
+            `;
+        }
+
+        async function handleEmailConfirmation() {
+            try {
+                // Parse URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const hashParams = new URLSearchParams(window.location.hash.substring(1));
+                
+                // Check for error
+                const error = urlParams.get('error') || hashParams.get('error');
+                if (error) {
+                    showStatus('error', `Authentication failed: ${error}`, true);
+                    return;
+                }
+
+                // Check for access token
+                const accessToken = urlParams.get('access_token') || hashParams.get('access_token');
+                const refreshToken = urlParams.get('refresh_token') || hashParams.get('refresh_token');
+                
+                if (accessToken) {
+                    showStatus('success', 'Email confirmed successfully! Redirecting to app...');
+                    
+                    // Redirect to the correct port
+                    setTimeout(() => {
+                        window.location.href = 'http://localhost:8080/auth/callback' + window.location.hash;
+                    }, 2000);
+                } else {
+                    showStatus('error', 'No authentication token found. Please try again.', true);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('error', 'An unexpected error occurred. Please try again.', true);
+            }
+        }
+
+        // Run when page loads
+        handleEmailConfirmation();
+    </script>
+</body>
+</html>

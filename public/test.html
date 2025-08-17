@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloodWatch Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .status {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 FloodWatch India - System Test</h1>
+        <div class="status">
+            <h2>✅ Basic HTML Test Page Loading Successfully!</h2>
+            <p>If you can see this page, the server is working correctly.</p>
+            <p>Server: <strong>http://localhost:8080/</strong></p>
+            <p>Time: <span id="time"></span></p>
+        </div>
+        
+        <div class="status">
+            <h3>Next Steps:</h3>
+            <ol style="text-align: left; display: inline-block;">
+                <li>✅ Server is running</li>
+                <li>✅ HTML/CSS is loading</li>
+                <li>⏳ React application needs debugging</li>
+                <li>🎯 Map integration pending</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString();
+        console.log('FloodWatch Test Page: JavaScript is working!');
+        console.log('Server: localhost:8080');
+        console.log('Time:', new Date());
+    </script>
+</body>
+</html>
